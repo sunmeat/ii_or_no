@@ -14,21 +14,22 @@ function normalize(t){
   if(link.origin!=='https://audius.co')return null;
   return {id:'audius:'+t.id,kind:'human',title:t.title,artist:t.user.name,source:'Audius · опубликовано '+new Date(uploaded).getUTCFullYear()+' (эвристика происхождения)',sourceUrl:link.href,license:t.license||'Audius Open Music License',audio:BASE+'/tracks/'+encodeURIComponent(t.id)+'/stream?app_name=AIOrHuman'};
 }
+// A bounded, deterministic search catalog: 12 queries × 4 pages, 100 items each.
+const PAGES=4,LIMIT=100,TOTAL=QUERIES.length*PAGES;
 module.exports=async function(req,res){
-  if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({error:'Method not allowed'})}
-  const key=process.env.AUDIUS_API_KEY;
-  const q=QUERIES.slice().sort(()=>Math.random()-.5).slice(0,4);
-  const results=await Promise.allSettled(q.map(async query=>{
-    const url=new URL(BASE+'/tracks/search');
-    url.search=new URLSearchParams({query,sort_method:'popular',limit:'100',offset:String(pick([0,50,100,150])),app_name:'AIOrHuman'});
-    const response=await fetch(url,{headers:key?{'x-api-key':key}:{},signal:AbortSignal.timeout(7000)});
-    if(!response.ok)throw Error('Audius HTTP '+response.status);
-    const json=await response.json();
-    return Array.isArray(json.data)?json.data.map(normalize).filter(Boolean):[];
-  }));
-  const unique=new Map();
-  for(const result of results)if(result.status==='fulfilled')for(const track of result.value)unique.set(track.id,track);
-  if(results.every(x=>x.status==='rejected'))return res.status(502).json({error:'Audius unavailable'});
-  res.setHeader('Cache-Control','public, s-maxage=300, stale-while-revalidate=600');
-  return res.status(200).json([...unique.values()].sort(()=>Math.random()-.5).slice(0,60));
+ if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({error:'Method not allowed'})}
+ const cursor=Number(req.query?.cursor??0);
+ if(!Number.isInteger(cursor)||cursor<0||cursor>=TOTAL)return res.status(400).json({error:'Invalid cursor'});
+ const key=process.env.AUDIUS_API_KEY;
+ try{
+  const url=new URL(BASE+'/tracks/search');
+  url.search=new URLSearchParams({query:QUERIES[cursor%QUERIES.length],sort_method:'popular',limit:String(LIMIT),offset:String(Math.floor(cursor/QUERIES.length)*LIMIT),app_name:'AIOrHuman'});
+  const response=await fetch(url,{headers:key?{'x-api-key':key}:{},signal:AbortSignal.timeout(7000)});
+  if(!response.ok)throw Error('Audius HTTP '+response.status);
+  const json=await response.json();
+  if(!Array.isArray(json.data))throw Error('Invalid response');
+  const tracks=[...new Map(json.data.map(normalize).filter(Boolean).map(t=>[t.id,t])).values()];
+  res.setHeader('Cache-Control','public, s-maxage=3600, stale-while-revalidate=600');
+  return res.status(200).json({tracks,nextCursor:cursor+1<TOTAL?cursor+1:null,totalPages:TOTAL});
+ }catch{return res.status(502).json({error:'Audius unavailable',cursor})}
 };
