@@ -12,7 +12,7 @@ function normalize(t){
   if(/\b(suno|udio|ai.generated|artificial intelligence)\b/i.test([t.title,t.description,t.tags].join(' ')))return null;
   const link=new URL(t.permalink,'https://audius.co');
   if(link.origin!=='https://audius.co')return null;
-  return {id:'audius:'+t.id,kind:'human',title:t.title,artist:t.user.name,source:'Audius · опубликовано '+new Date(uploaded).getUTCFullYear()+' (эвристика происхождения)',sourceUrl:link.href,license:t.license||'Audius Open Music License',audio:BASE+'/tracks/'+encodeURIComponent(t.id)+'/stream?app_name=AIOrHuman'};
+  return {id:'audius:'+t.id,kind:'human',title:t.title,artist:t.user.name,source:'Audius · опубліковано '+new Date(uploaded).getUTCFullYear()+' (походження визначено орієнтовно)',sourceUrl:link.href,license:t.license||'Audius Open Music License',audio:BASE+'/tracks/'+encodeURIComponent(t.id)+'/stream?app_name=AIOrHuman'};
 }
 // A bounded, deterministic search catalog: 12 queries × 4 pages, 100 items each.
 const PAGES=4,LIMIT=100,TOTAL=QUERIES.length*PAGES;
