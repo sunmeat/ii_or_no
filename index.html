@@ -9,8 +9,8 @@
 <details id="library"><summary>Дополнительные аудиофайлы · <span id="counts">0 / 0</span></summary><p>При необходимости можно добавить собственные разрешённые треки. Они не отправляются на сервер.</p><label for="humanFiles">Человек</label><input id="humanFiles" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple><label for="aiFiles">Нейросеть</label><input id="aiFiles" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple></details><footer><span>AI / HUMAN · Слепой музыкальный тест</span><span>1 / 2 — ответ · SPACE — пауза</span></footer></main>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), audio=new Audio(), buttons=[...document.querySelectorAll('[data-guess]')], MAX=10, STORE='ai-human-history-v2', CACHE='ai-human-audius-v2';
-audio.preload='auto';const pick=a=>a[Math.floor(Math.random()*a.length)];
+const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('[data-guess]')], MAX=10, STORE='ai-human-history-v2', CACHE='ai-human-audius-v2';
+let audio=new Audio();audio.preload='auto';const pick=a=>a[Math.floor(Math.random()*a.length)];
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
 const fresh=()=>({seen:[],cycle:1,last:null});
@@ -38,23 +38,65 @@ async function discoverUntil(predicate){while(discovery.cursor!==null&&!predicat
 function unseen(k){const h=new Set(history[k].seen);return sourceTracks(k).filter(t=>!h.has(t.id)&&!failed.has(t.id))}
 function chooseFrom(k){const list=unseen(k);if(!list.length)return null;const preferred=list.filter(t=>!used.has(t.id)&&t.id!==history[k].last);return pick(preferred.length?preferred:list)}
 function cycle(k){const all=sourceTracks(k),seen=new Set(history[k].seen);if(!all.length||!all.every(t=>seen.has(t.id))||(k==='suno'&&!sunoReady)||(k==='audius'&&discovery.cursor!==null))return false;history[k]={seen:[],cycle:history[k].cycle+1,last:history[k].last};saveHistory();return true}
-async function select(kind){const key=kind==='ai'?'suno':'audius';if(key==='audius'&&!unseen(key).length&&discovery.cursor!==null)await discoverUntil(()=>unseen(key).length>0);let track=chooseFrom(key);if(!track&&cycle(key))track=chooseFrom(key);if(track)return track;const other=pool[kind].filter(t=>provider(t)==='other'&&!history.other.seen.includes(t.id)&&!failed.has(t.id));return other.length?pick(other):null}
+async function select(kind,allowCycle=true){const key=kind==='ai'?'suno':'audius';if(key==='audius'&&!unseen(key).length&&discovery.cursor!==null)await discoverUntil(()=>unseen(key).length>0);let track=chooseFrom(key);if(!track&&allowCycle&&cycle(key))track=chooseFrom(key);if(track)return track;const other=pool[kind].filter(t=>provider(t)==='other'&&!history.other.seen.includes(t.id)&&!failed.has(t.id));return other.length?pick(other):null}
 function library(){ $('counts').textContent=pool.human.length+' человек / '+pool.ai.length+' ИИ';meters();if(phase==='idle'){const ok=ready&&pool.human.length>0&&pool.ai.length>0;$('play').disabled=!ok;hint(ok?'Нажми «Начать игру». Источник будет скрыт.':ready?'Один из каталогов недоступен. Обнови страницу или добавь аудиофайлы.':'Загружаем музыкальную библиотеку…');stats()}}
 async function init(){for(const t of discovery.tracks)addRemote(t,'human');await Promise.allSettled([(async()=>{const r=await fetch('./api/suno',{signal:AbortSignal.timeout(14000)});if(!r.ok)return;const tracks=await r.json();if(!Array.isArray(tracks))return;for(const t of tracks)addRemote(t,'ai');sunoReady=sourceTracks('suno').length>0})(),discoverUntil(()=>sourceTracks('audius').length>=25),(async()=>{const r=await fetch('./tracks.json');if(!r.ok)return;const arr=await r.json();if(Array.isArray(arr))for(const t of arr)addRemote(t,t.kind)})()]);ready=true;library()}
 for(const [id,kind] of [['humanFiles','human'],['aiFiles','ai']])$(id).addEventListener('change',e=>{for(const f of e.target.files){const key='local:'+kind+':'+f.name+':'+f.size+':'+f.lastModified;if([...pool.human,...pool.ai].some(x=>x.id===key))continue;add({id:key,kind,title:f.name.replace(/\.[^.]+$/,''),audio:URL.createObjectURL(f),source:'Локальный файл (по отметке владельца)'})}e.target.value='';library()});
 function disableAnswers(v){buttons.forEach(b=>b.disabled=v)}
-function reset(){used.clear();failed.clear();correct=answered=streak=0;target=MAX;$('result').hidden=true;current=null;begin()}
-async function begin(){if(answered>=target){finish();return}phase='selecting';const epoch=++loadEpoch;current=null;audio.pause();disableAnswers(true);$('play').disabled=true;$('play').textContent='Подбираем трек…';$('result').hidden=true;$('skip').hidden=true;hint('Подбираем случайный фрагмент…');const first=Math.random()<.5?'human':'ai';let t=await select(first);if(!t)t=await select(first==='human'?'ai':'human');if(epoch!==loadEpoch)return;if(!t){finish();return}current=t;used.add(t.id);phase='loading';heard=false;limit=30;audio.removeAttribute('src');audio.load();audio.src=t.audio;clock(30);$('progress').value=0;$('play').textContent='Загрузка…';hint('Слушай внимательно. Источник скрыт.');stats();startAudio(epoch)}
-async function startAudio(epoch){try{await audio.play();if(epoch!==loadEpoch||!['loading','paused','listening'].includes(phase))return;phase='listening';heard=true;mark(current);disableAnswers(false);$('play').disabled=false;$('play').textContent='Ⅱ Пауза';$('panel').classList.add('playing')}catch(err){if(epoch!==loadEpoch||phase==='error')return;if(err.name==='NotAllowedError'){phase='paused';$('play').disabled=false;$('play').textContent='▶ Слушать';hint('Нажми «Слушать», чтобы разрешить воспроизведение.')}else broken()}}
+function reset(){clearNext();used.clear();failed.clear();correct=answered=streak=0;target=MAX;$('result').hidden=true;current=null;begin()}
+let nextSlot=null;
+function clearNext(){
+ const slot=nextSlot;nextSlot=null;
+ if(slot?.media){slot.media.pause();slot.media.removeAttribute('src');slot.media.load()}
+ if(slot)slot.cancelled=true;
+}
+function prepareNext(){
+ if(nextSlot||answered>=target-1||!current)return;
+ const slot={first:Math.random()<.5?'human':'ai',track:null,media:null,cancelled:false,promise:null};nextSlot=slot;
+ slot.promise=(async()=>{
+  // Reserve only an unseen track. Never advance a catalog cycle just for prefetch.
+  const t=await select(slot.first,false);
+  if(slot.cancelled||!t||t.id===current?.id)return;
+  slot.track=t;
+  const m=new Audio();m.preload='auto';m.src=t.audio;slot.media=m;m.load();
+ })().catch(()=>{});
+}
+async function begin(){
+ if(answered>=target){finish();return}
+ phase='selecting';const epoch=++loadEpoch;current=null;audio.pause();$('panel').classList.remove('playing');disableAnswers(true);$('play').disabled=true;$('play').textContent='Подбираем трек…';$('result').hidden=true;$('skip').hidden=true;hint('Подбираем случайный фрагмент…');
+ const slot=nextSlot;nextSlot=null;const first=slot?.first??(Math.random()<.5?'human':'ai');
+ if(slot&&!slot.track)await slot.promise;
+ if(epoch!==loadEpoch){if(slot?.media){slot.media.removeAttribute('src');slot.media.load()}return}
+ let t=slot?.track;
+ if(t&&(history[provider(t)].seen.includes(t.id)||failed.has(t.id)))t=null;
+ if(!t)t=await select(first);
+ if(!t)t=await select(first==='human'?'ai':'human');
+ if(epoch!==loadEpoch)return;
+ if(!t){if(slot?.media){slot.media.removeAttribute('src');slot.media.load()}finish();return}
+ const warmed=slot?.track?.id===t.id&&slot.media&&!slot.media.error;
+ const previous=audio;
+ if(warmed){audio=slot.media;bindAudio(audio)}
+ else{if(slot?.media){slot.media.removeAttribute('src');slot.media.load()}audio=new Audio();audio.preload='auto';bindAudio(audio);audio.src=t.audio}
+ previous.pause();previous.removeAttribute('src');previous.load();
+ current=t;used.add(t.id);phase='loading';heard=false;limit=Number.isFinite(audio.duration)&&audio.duration>0?Math.min(30,audio.duration):30;clock(limit);$('progress').value=0;$('play').textContent='Загрузка…';hint('Слушай внимательно. Источник скрыт.');stats();startAudio(epoch);
+}
+async function startAudio(epoch){try{await audio.play();if(epoch!==loadEpoch||!['loading','paused','listening'].includes(phase))return;phase='listening';heard=true;mark(current);prepareNext();disableAnswers(false);$('play').disabled=false;$('play').textContent='Ⅱ Пауза';$('panel').classList.add('playing')}catch(err){if(epoch!==loadEpoch||phase==='error')return;if(err.name==='NotAllowedError'){phase='paused';$('play').disabled=false;$('play').textContent='▶ Слушать';hint('Нажми «Слушать», чтобы разрешить воспроизведение.')}else broken()}}
 function broken(){if(!current||!['loading','listening','paused'].includes(phase))return;phase='error';failed.add(current.id);audio.pause();$('panel').classList.remove('playing');$('play').disabled=true;disableAnswers(true);$('skip').hidden=false;hint('Аудио недоступно. Пропусти без потери баллов.')}
 function endClip(){if(!['listening','paused'].includes(phase))return;audio.pause();phase='choose';$('panel').classList.remove('playing');$('play').disabled=true;$('play').textContent='Фрагмент завершён';clock(0);$('progress').value=30;disableAnswers(!heard);hint('Время вышло. Кто создал эту музыку?')}
 function tick(){if(phase!=='listening')return;const t=audio.currentTime;clock(limit-t);$('progress').value=Math.min(30,t);if(t>=limit-.02)endClip()}
-audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){limit=Math.min(30,audio.duration);clock(limit)}});audio.addEventListener('timeupdate',tick);audio.addEventListener('ended',endClip);audio.addEventListener('error',()=>{if(audio.getAttribute('src'))broken()});setInterval(tick,80);
+function bindAudio(media){
+ media.addEventListener('loadedmetadata',()=>{if(media===audio&&Number.isFinite(media.duration)&&media.duration>0){limit=Math.min(30,media.duration);clock(limit)}});
+ media.addEventListener('timeupdate',()=>{if(media===audio)tick()});
+ media.addEventListener('ended',()=>{if(media===audio)endClip()});
+ media.addEventListener('error',()=>{if(media===audio&&media.getAttribute('src'))broken()});
+}
+bindAudio(audio);setInterval(tick,80);
 $('play').onclick=()=>{if(phase==='idle')reset();else if(phase==='listening'){audio.pause();phase='paused';$('panel').classList.remove('playing');$('play').textContent='▶ Продолжить'}else if(phase==='paused')startAudio(loadEpoch)};
 function guess(kind){if(!heard||!['listening','paused','choose'].includes(phase)||!current)return;phase='revealed';loadEpoch++;audio.pause();$('panel').classList.remove('playing');disableAnswers(true);$('play').disabled=true;$('play').textContent='Ответ принят';answered++;const ok=kind===current.kind;if(ok){correct++;streak++}else streak=0;$('verdict').textContent=ok?'✓ В точку!':'✕ Не угадал';$('verdict').className=ok?'good':'bad';$('trackTitle').textContent=current.title+(current.artist?' — '+current.artist:'');$('source').textContent=(current.kind==='ai'?'Нейросеть':'Человек')+' · '+(current.source||'Музыкальная библиотека')+(current.license?' · '+current.license:'');$('sourceLink').hidden=!current.sourceUrl;if(current.sourceUrl)$('sourceLink').href=current.sourceUrl;$('result').hidden=false;$('next').textContent=answered>=target?'Итоги игры →':'Следующий трек →';hint(storageOK?'':'Браузер не смог сохранить всю историю.');stats();meters()}
 buttons.forEach(b=>b.onclick=()=>guess(b.dataset.guess));$('next').onclick=()=>{if(phase==='finished')restart();else if(phase==='revealed')begin()};$('skip').onclick=()=>{if(phase==='error'){meters();begin()}};
-function finish(){phase='finished';loadEpoch++;audio.pause();$('panel').classList.remove('playing');current=null;disableAnswers(true);$('play').disabled=true;$('skip').hidden=true;$('result').hidden=false;$('sourceLink').hidden=true;const pct=answered?Math.round(correct/answered*100):0;if(answered>=5&&pct>best){best=pct;write('ai-human-best',best);$('best').textContent='Рекорд: '+best+'%'}$('verdict').textContent=answered?'Игра завершена · '+pct+'%':'Нет доступных новых треков';$('verdict').className='';$('trackTitle').textContent='Правильных ответов: '+correct+' из '+answered;$('source').textContent='История прослушивания сохраняется. Недоступные песни можно попробовать снова позже.';$('next').textContent='Играть снова ↻';hint('');stats();meters()}
-function restart(){used.clear();failed.clear();current=null;phase='idle';$('result').hidden=true;$('play').textContent='▶ Начать игру';$('progress').value=0;clock(30);correct=answered=streak=0;library()}
+function finish(){clearNext();phase='finished';loadEpoch++;audio.pause();$('panel').classList.remove('playing');current=null;disableAnswers(true);$('play').disabled=true;$('skip').hidden=true;$('result').hidden=false;$('sourceLink').hidden=true;const pct=answered?Math.round(correct/answered*100):0;if(answered>=5&&pct>best){best=pct;write('ai-human-best',best);$('best').textContent='Рекорд: '+best+'%'}$('verdict').textContent=answered?'Игра завершена · '+pct+'%':'Нет доступных новых треков';$('verdict').className='';$('trackTitle').textContent='Правильных ответов: '+correct+' из '+answered;$('source').textContent='История прослушивания сохраняется. Недоступные песни можно попробовать снова позже.';$('next').textContent='Играть снова ↻';hint('');stats();meters()}
+function restart(){clearNext();used.clear();failed.clear();current=null;phase='idle';$('result').hidden=true;$('play').textContent='▶ Начать игру';$('progress').value=0;clock(30);correct=answered=streak=0;library()}
+window.addEventListener('pagehide',()=>{clearNext();audio.pause()});
 document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|BUTTON|TEXTAREA|SUMMARY|A)$/.test(e.target.tagName))return;if(e.key==='1')guess('human');if(e.key==='2')guess('ai');if(e.code==='Space'&&!$('play').disabled){e.preventDefault();$('play').click()}});
 init();
 </script></body></html>
