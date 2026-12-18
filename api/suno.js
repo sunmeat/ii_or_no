@@ -17,11 +17,11 @@ function select(rows){
  const unique=new Map();
  for(const r of rows){
   if(!UUID.test(r.id)||r.file_name!=='audio/'+r.id+'.mp3'||r.status!=='complete'||!Number.isFinite(Number(r.duration))||Number(r.duration)<30||/^true$/i.test(r.is_trashed)||!r.title)continue;
-  if(!unique.has(r.title))unique.set(r.title,{id:'suno:'+r.id,kind:'ai',title:r.title,artist:'Kukito (Kukedlc)',source:'Suno '+(r.major_model_version||'')+' · Hugging Face · фрагмент до 30 секунд',sourceUrl:ROOT,license:'CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/',audio:ROOT+'/resolve/main/audio/'+r.id+'.mp3',instrumental:/^true$/i.test(r.is_instrumental)});
+  if(!unique.has(r.id))unique.set(r.id,{id:'suno:'+r.id,kind:'ai',title:r.title,artist:'Kukito (Kukedlc)',source:'Suno '+(r.major_model_version||'')+' · Hugging Face · фрагмент до 30 секунд',sourceUrl:ROOT,license:'CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/',audio:ROOT+'/resolve/main/audio/'+r.id+'.mp3',instrumental:/^true$/i.test(r.is_instrumental)});
  }
  const tracks=[...unique.values()];
  for(let i=tracks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tracks[i],tracks[j]]=[tracks[j],tracks[i]]}
- return tracks.slice(0,60);
+ return tracks;
 }
 module.exports=async function(req,res){
  if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({error:'Method not allowed'})}
