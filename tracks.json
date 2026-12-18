@@ -1,0 +1,42 @@
+[
+  {
+    "id": "human-pop-2012",
+    "kind": "human",
+    "title": "Wikipedia Pop Anthem",
+    "artist": "Paul Dreifus",
+    "source": "Wikimedia Commons · 2012",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wikipedia_Pop_Anthem.ogg",
+    "license": "CC BY-SA 3.0",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Wikipedia_Pop_Anthem.ogg"
+  },
+  {
+    "id": "human-bulgarian-2009",
+    "kind": "human",
+    "title": "Free Software Song — Bulgarian Style",
+    "artist": "Mark Forry, Yvette Osborne, Ron Fox, Steve Finney, Bill Cope, Kip McAtee, Ernie Provencher, Dan Auvil; lyrics: Richard Stallman",
+    "source": "Wikimedia Commons · 2009",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Free_Software_Song_Bulgarian_Style.ogg",
+    "license": "CC BY-SA 3.0",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Free_Software_Song_Bulgarian_Style.ogg"
+  },
+  {
+    "id": "human-metal-2011",
+    "kind": "human",
+    "title": "Metal Free Software Song 2",
+    "artist": "Jono Bacon; lyrics: Richard Stallman",
+    "source": "Wikimedia Commons · 2011",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jonobacon-freesoftwaresong2.flac.oga",
+    "license": "CC BY-SA 2.0",
+    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Jonobacon-freesoftwaresong2.flac.oga"
+  },
+  {
+    "id": "human-piano-2020",
+    "kind": "human",
+    "title": "03 May 2020",
+    "artist": "Tobias ToBeFree Frei",
+    "source": "Wikimedia Commons · 2020",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:03may2020-tobefree.mp3",
+    "license": "CC BY-SA 4.0",
+    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/03may2020-tobefree.mp3"
+  }
+]
