@@ -6,11 +6,11 @@
     "artist": "Кимико Исидзака",
     "years": "1685–1750",
     "fact": "Ария открывает цикл из тридцати вариаций.",
-    "start": 12,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Open Goldberg Variations",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_01_Aria.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Goldberg_Variations_01_Aria.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/4/42/Goldberg_Variations_01_Aria.ogg",
     "license": "CC0 1.0"
   },
   {
@@ -24,7 +24,7 @@
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor%2C_op._67_-_i._allegro_con_brio.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor%2C_op._67_-_i._allegro_con_brio.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor%2C_op._67_-_i._allegro_con_brio.ogg",
     "license": "Public Domain Mark 1.0"
   },
   {
@@ -34,11 +34,11 @@
     "artist": "",
     "years": "1770–1827",
     "fact": "Финал построен на вариациях темы.",
-    "start": 15,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg",
     "license": "Общественное достояние"
   },
   {
@@ -48,11 +48,11 @@
     "artist": "",
     "years": "1770–1827",
     "fact": "Восьмая симфония отличается юмором и энергией.",
-    "start": 20,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._8_in_f_major%2C_op._93_-_iv._allegro_vivace.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Ludwig_van_Beethoven_-_symphony_no._8_in_f_major%2C_op._93_-_iv._allegro_vivace.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Ludwig_van_Beethoven_-_symphony_no._8_in_f_major%2C_op._93_-_iv._allegro_vivace.ogg",
     "license": "Общественное достояние"
   },
   {
@@ -62,11 +62,11 @@
     "artist": "",
     "years": "1756–1791",
     "fact": "Рондо для фортепиано написано в 1787 году.",
-    "start": 10,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_rondo_no._3_in_a_minor%2C_k._511.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Wolfgang_Amadeus_Mozart_-_rondo_no._3_in_a_minor%2C_k._511.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Wolfgang_Amadeus_Mozart_-_rondo_no._3_in_a_minor%2C_k._511.ogg",
     "license": "Public Domain Mark 1.0"
   },
   {
@@ -80,7 +80,7 @@
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/6/68/Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg",
     "license": "Public Domain Mark 1.0"
   },
   {
@@ -94,7 +94,7 @@
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_'sonata_facile'_-_i._allegro.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_'sonata_facile'_-_i._allegro.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/3/38/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_'sonata_facile'_-_i._allegro.ogg",
     "license": "Public Domain Mark 1.0"
   },
   {
@@ -108,7 +108,7 @@
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major%2C_Op._9.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Chopin_Nocturne_No._2_in_E_Flat_Major%2C_Op._9.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/0/04/Chopin_Nocturne_No._2_in_E_Flat_Major%2C_Op._9.ogg",
     "license": "CC0 1.0"
   },
   {
@@ -118,11 +118,11 @@
     "artist": "Вадим Хаимович",
     "years": "1810–1849",
     "fact": "Это первый из трёх ноктюрнов op. 9.",
-    "start": 15,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopin%2C_Nocturne_No._1_in_B_Flat_Minor%2C_Op._9.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Chopin%2C_Nocturne_No._1_in_B_Flat_Minor%2C_Op._9.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Chopin%2C_Nocturne_No._1_in_B_Flat_Minor%2C_Op._9.ogg",
     "license": "CC0 1.0"
   },
   {
@@ -132,11 +132,11 @@
     "artist": "",
     "years": "1810–1849",
     "fact": "В этом ноктюрне особенно заметна полифоническая фактура.",
-    "start": 10,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-2.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Chopin_-_Nocturne-op-55-no-2.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Chopin_-_Nocturne-op-55-no-2.ogg",
     "license": "CC0 1.0"
   },
   {
@@ -146,11 +146,11 @@
     "artist": "",
     "years": "1810–1849",
     "fact": "Произведение опубликовано после смерти композитора.",
-    "start": 20,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._posth._72_no._1.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/Chopin_-_Nocturne_Op._posth._72_no._1.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Chopin_-_Nocturne_Op._posth._72_no._1.ogg",
     "license": "CC0 1.0"
   },
   {
@@ -160,11 +160,11 @@
     "artist": "Моденский камерный оркестр",
     "years": "1678–1741",
     "fact": "Бах переложил этот концерт для четырёх клавесинов.",
-    "start": 10,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Modena_Chamber_Orchestra_-_Vivaldi's_L'estro_armonico%2C_Concerto_No._10%2C_RV_580_-_I._Allegro.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Modena_Chamber_Orchestra_-_Vivaldi's_L'estro_armonico%2C_Concerto_No._10%2C_RV_580_-_I._Allegro.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/6/64/The_Modena_Chamber_Orchestra_-_Vivaldi's_L'estro_armonico%2C_Concerto_No._10%2C_RV_580_-_I._Allegro.ogg",
     "license": "Public Domain Mark 1.0"
   },
   {
@@ -174,11 +174,11 @@
     "artist": "Моденский камерный оркестр",
     "years": "1678–1741",
     "fact": "Вивальди написал десятки концертов для фагота.",
-    "start": 15,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Modena_Chamber_Orchestra_-_Vivaldi's_Bassoon_Concerto_in_A_minor%2C_RV_498_-_I._Allegro_(ma_molto_moderato).ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Modena_Chamber_Orchestra_-_Vivaldi's_Bassoon_Concerto_in_A_minor%2C_RV_498_-_I._Allegro_(ma_molto_moderato).ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/2/26/The_Modena_Chamber_Orchestra_-_Vivaldi's_Bassoon_Concerto_in_A_minor%2C_RV_498_-_I._Allegro_(ma_molto_moderato).ogg",
     "license": "Public Domain Mark 1.0"
   },
   {
@@ -188,11 +188,11 @@
     "artist": "Моденский камерный оркестр",
     "years": "1678–1741",
     "fact": "В концерте два солирующих гобоя.",
-    "start": 10,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Modena_Chamber_Orchestra_-_Vivaldi's_Concerto_for_2_Oboes_in_A_minor%2C_RV_536_-_I._Allegro.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Modena_Chamber_Orchestra_-_Vivaldi's_Concerto_for_2_Oboes_in_A_minor%2C_RV_536_-_I._Allegro.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/6/6e/The_Modena_Chamber_Orchestra_-_Vivaldi's_Concerto_for_2_Oboes_in_A_minor%2C_RV_536_-_I._Allegro.ogg",
     "license": "Public Domain Mark 1.0"
   },
   {
@@ -202,11 +202,11 @@
     "artist": "Моденский камерный оркестр",
     "years": "1678–1741",
     "fact": "Медленная часть «Осени» изображает сон после праздника.",
-    "start": 15,
+    "start": 0,
     "duration": 30,
     "source": "Wikimedia Commons / Musopen",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Modena_Chamber_Orchestra_-_Vivaldi's_Autumn%2C_RV_293_-_II._Adagio_molto.ogg",
-    "audio": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Modena_Chamber_Orchestra_-_Vivaldi's_Autumn%2C_RV_293_-_II._Adagio_molto.ogg",
+    "audio": "https://upload.wikimedia.org/wikipedia/commons/8/83/The_Modena_Chamber_Orchestra_-_Vivaldi's_Autumn%2C_RV_293_-_II._Adagio_molto.ogg",
     "license": "Public Domain Mark 1.0"
   }
 ]
